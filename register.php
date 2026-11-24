@@ -3,7 +3,8 @@ require_once __DIR__ . "/configs/auth.php";
 
 $error = "";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if (($_SERVER['REQUEST_METHOD'] ?? '') == 'POST') {
+    // คำสั่งทำงาน
     if (!valid_csrf_token($_POST["csrf_token"] ?? null)) {
         http_response_code(400);
         $error = "เซสชันหมดอายุหรือคำขอไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง";
@@ -11,8 +12,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $nameInput = $_POST["name"] ?? "";
         $emailInput = $_POST["email"] ?? "";
         $password = $_POST["password"] ?? "";
+        $confirmPassword = $_POST["confirm_password"] ?? "";
 
-        if (!is_string($nameInput) || !is_string($emailInput) || !is_string($password)) {
+        if (
+            !is_string($nameInput)
+            || !is_string($emailInput)
+            || !is_string($password)
+            || !is_string($confirmPassword)
+        ) {
             $error = "กรุณากรอกข้อมูลให้ถูกต้อง";
         } else {
             $name = trim($nameInput);
@@ -25,6 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $error = "กรุณากรอกอีเมลให้ถูกต้อง";
             } elseif (strlen($password) < 8 || strlen($password) > 255) {
                 $error = "รหัสผ่านต้องมีความยาว 8–255 ตัวอักษร";
+            } elseif ($password !== $confirmPassword) {
+                $error = "รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน";
             } else {
                 require __DIR__ . "/configs/db.php";
 
@@ -63,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta name="description" content="สร้างบัญชี NovaCore เพื่อรับบริการช่วยเหลือและจัดการบริการไอที">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="auth-body">
+<body class="auth-body auth-register">
     <div class="auth-shell">
         <div class="auth-visual">
             <span class="tag">สร้างบัญชี</span>
@@ -108,6 +117,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <div class="field">
                         <label for="reg-password">รหัสผ่าน</label>
                         <input id="reg-password" name="password" type="password" minlength="8" maxlength="255" autocomplete="new-password" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 8 ตัวอักษร)" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+                        <input id="confirm-password" name="confirm_password" type="password" minlength="8" maxlength="255" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง" required>
                     </div>
 
                     <button type="submit" class="btn btn-primary auth-submit">สร้างบัญชี</button>

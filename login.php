@@ -4,7 +4,7 @@ require_once __DIR__ . "/configs/auth.php";
 $error = "";
 $registered = isset($_GET["registered"]);
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
     if (!valid_csrf_token($_POST["csrf_token"] ?? null)) {
         http_response_code(400);
         $error = "เซสชันหมดอายุหรือคำขอไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง";

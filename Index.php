@@ -8,22 +8,33 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="topbar">
+    <header class="topbar" id="top">
         <div class="container nav">
             <a href="#" class="brand" aria-label="หน้าแรก NovaCore">
-                <img class="brand-mark" src="img/bed7bb59-7eed-4c37-be98-50acf10323f7.png" alt="">
-                <span>NovaCore</span>
+                <img class="brand-logo" src="img/bed7bb59-7eed-4c37-be98-50acf10323f7.png" alt="Nova Core IT Services">
             </a>
             <nav class="nav-links" aria-label="เมนูหลัก">
-                <a href="#services">บริการ</a>
-                <a href="#solutions">โซลูชัน</a>
-                <a href="#process">ขั้นตอนการทำงาน</a>
-                <a href="#reviews">รีวิว</a>
+                <a href="#top" class="nav-home" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+                    <span>หน้าหลัก</span>
+                </a>
+                <a href="#services" class="nav-services">
+                    <span>บริการของเรา</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+                </a>
+                <a href="#contact">แจ้งซ่อม</a>
+                <a href="#process">ติดตามงาน</a>
+                <a href="#solutions">เกี่ยวกับเรา</a>
                 <a href="#contact">ติดต่อเรา</a>
             </nav>
             <div class="header-actions">
-                <a href="login.php" class="btn btn-secondary header-btn">เข้าสู่ระบบ</a>
-                <a href="register.php" class="btn btn-primary header-btn">สมัครสมาชิก</a>
+                <a href="register.php" class="btn btn-secondary header-btn">
+                    <span>สมัครสมาชิก</span>
+                </a>
+                <a href="login.php" class="btn btn-primary header-btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8a8 8 0 0 1 16 0z"/></svg>
+                    <span>เข้าสู่ระบบ</span>
+                </a>
             </div>
         </div>
     </header>

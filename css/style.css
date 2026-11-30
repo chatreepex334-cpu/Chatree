@@ -86,27 +86,39 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 78px;
-    gap: 20px;
+    min-height: 100px;
+    gap: 16px;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .header-btn {
-    padding: 11px 20px;
-    font-size: 0.95rem;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    gap: 8px;
+}
+
+.header-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    font-weight: 800;
-    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    object-position: center 83%;
 }
 
 .brand-mark {
@@ -122,13 +134,48 @@ img {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
-    color: var(--muted);
+    gap: 22px;
+    color: #e1e9f5;
+    font-size: 0.9rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
     color: var(--text);
+}
+
+.nav-links .nav-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0879ff, #1261e9);
+    color: white;
+    box-shadow: 0 6px 16px rgba(0, 102, 255, 0.25);
+}
+
+.nav-links .nav-home:hover {
+    color: white;
+}
+
+.nav-links svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
+.nav-home svg {
+    fill: currentColor;
+}
+
+.nav-services svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
 }
 
 .hero {
@@ -637,13 +684,29 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .nav {
+        min-height: 0;
+        padding: 6px 0 10px;
+        flex-wrap: wrap;
+    }
+
     .nav-links {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: flex-start;
+        gap: 24px;
+        overflow-x: auto;
+        padding: 3px 0;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
         display: none;
     }
 
     .header-actions {
-        width: 100%;
-        justify-content: flex-end;
+        width: auto;
+        margin-left: auto;
     }
 
     .cta-panel {
@@ -703,13 +766,24 @@ footer {
     }
 
     .header-actions {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+        width: auto;
+        display: flex;
     }
 
     .header-btn {
-        width: 100%;
+        width: auto;
+        padding: 9px 13px;
+        font-size: 0.82rem;
+    }
+
+    .brand-logo {
+        width: 130px;
+        height: 36px;
+    }
+
+    .nav-links {
+        gap: 20px;
+        font-size: 0.82rem;
     }
 
     .cta-row {
